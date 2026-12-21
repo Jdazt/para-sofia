@@ -1,0 +1,675 @@
+:root {
+  --bg-outer: #f7e6d5;
+  --poster-top: #fff5e1;
+  --poster-mid: #ffe8d6;
+  --poster-bottom: #fde2e4;
+  --sun-core: #fff6cc;
+  --sun-gold: #ffca64;
+  --sun-peach: #ff9f68;
+  --text-main: #4a3228;
+  --text-soft: #755346;
+  --accent: #d96b52;
+  --accent-soft: rgba(217, 107, 82, 0.14);
+  --card-glass: rgba(255, 251, 244, 0.62);
+  --card-border: rgba(255, 214, 165, 0.65);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at top, #fff2dc 0%, #f5dac3 55%, #edd0c0 100%);
+  overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+/* ========================
+   PANTALLA DE BIENVENIDA
+   ======================== */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(165deg, #fff7e6 0%, #ffe4cf 48%, #fcd5ce 100%);
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.intro-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 206, 112, 0.55) 0%, rgba(255, 180, 128, 0) 70%);
+  filter: blur(18px);
+  animation: pulseGlow 4.5s ease-in-out infinite;
+}
+
+.intro-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  padding: 40px 26px 34px;
+  border-radius: 28px;
+  background: rgba(255, 252, 246, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 212, 163, 0.7);
+  box-shadow: 0 24px 60px rgba(145, 86, 56, 0.16);
+  text-align: center;
+}
+
+.intro-sun {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 20px;
+}
+
+.intro-sun-core {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbe0, var(--sun-gold) 65%, var(--sun-peach));
+  box-shadow: 0 0 28px rgba(255, 194, 87, 0.8);
+}
+
+.intro-sun-rays {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 204, 102, 0.45) 0deg 12deg,
+    transparent 12deg 30deg
+  );
+  animation: spinSlow 20s linear infinite;
+  mask-image: radial-gradient(circle, transparent 36%, black 40%, transparent 74%);
+  -webkit-mask-image: radial-gradient(circle, transparent 36%, black 40%, transparent 74%);
+}
+
+.intro-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.intro-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.intro-subtitle {
+  font-size: 0.98rem;
+  color: var(--text-soft);
+  margin-bottom: 26px;
+  line-height: 1.5;
+}
+
+.open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 15px 24px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f7a05b 0%, #e07a5f 100%);
+  color: #fffdf9;
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(224, 122, 95, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+
+.open-btn:active {
+  transform: scale(0.97);
+}
+
+.intro-hint {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  opacity: 0.85;
+}
+
+/* ========================
+   PÓSTER PRINCIPAL (MÓVIL)
+   ======================== */
+.poster-wrapper {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1s ease 0.15s, transform 1s ease 0.15s;
+}
+
+.poster-wrapper.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.poster-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--poster-top) 0%,
+    var(--poster-mid) 45%,
+    var(--poster-bottom) 100%
+  );
+  box-shadow: 0 24px 70px rgba(128, 74, 48, 0.18);
+}
+
+/* En pantallas grandes se ve como un póster enmarcado */
+@media (min-width: 540px) {
+  .poster-wrapper {
+    padding: 28px 16px 48px;
+  }
+
+  .poster-card {
+    border-radius: 32px;
+    border: 1px solid rgba(255, 224, 185, 0.8);
+    min-height: auto;
+  }
+}
+
+/* ========================
+   SOL, LUZ Y ATMÓSFERA
+   ======================== */
+.sky-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sun-container {
+  position: absolute;
+  top: -42px;
+  right: -36px;
+  width: 240px;
+  height: 240px;
+}
+
+.sun-halo {
+  position: absolute;
+  inset: -45px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 120, 0.65) 0%,
+    rgba(255, 186, 120, 0.28) 45%,
+    rgba(255, 186, 120, 0) 72%
+  );
+  animation: pulseGlow 5.5s ease-in-out infinite;
+}
+
+.sun-rays {
+  position: absolute;
+  inset: -25px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 213, 128, 0.34) 0deg 10deg,
+    transparent 10deg 25deg
+  );
+  animation: spinSlow 36s linear infinite;
+  mask-image: radial-gradient(circle, transparent 28%, black 34%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, transparent 28%, black 34%, transparent 72%);
+}
+
+.sun-core {
+  position: absolute;
+  inset: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffdf0 0%, #ffe08a 58%, #ffb26b 100%);
+  box-shadow:
+    0 0 40px rgba(255, 203, 102, 0.85),
+    0 0 90px rgba(255, 179, 107, 0.45);
+}
+
+.warm-mist {
+  position: absolute;
+  bottom: -60px;
+  left: -20%;
+  width: 140%;
+  height: 280px;
+  background: radial-gradient(ellipse at center, rgba(255, 248, 232, 0.8) 0%, transparent 72%);
+  filter: blur(16px);
+}
+
+/* ========================
+   CAPAS DE PARTÍCULAS Y MARIPOSAS
+   ======================== */
+.sparkles-layer,
+.butterflies-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sparkles-layer {
+  z-index: 2;
+}
+
+.butterflies-layer {
+  z-index: 4;
+}
+
+.sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf4 0%, rgba(255, 224, 140, 0.85) 55%, transparent 100%);
+  opacity: 0;
+  animation: floatSparkle var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Mariposa SVG con aleteo 3D */
+.butterfly-flight {
+  position: absolute;
+  left: var(--start-x, 15%);
+  top: var(--start-y, 20%);
+  width: var(--size, 34px);
+  height: var(--size, 34px);
+  opacity: 0.88;
+  will-change: transform;
+  animation: flightPath var(--flight-dur, 18s) ease-in-out var(--flight-delay, 0s) infinite;
+}
+
+.butterfly-body {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  perspective: 300px;
+  transform: rotate(var(--tilt, -14deg));
+}
+
+.wing {
+  transform-origin: 50% 50%;
+}
+
+.wing-left {
+  animation: flapLeft var(--flap-dur, 0.42s) ease-in-out infinite alternate;
+}
+
+.wing-right {
+  animation: flapRight var(--flap-dur, 0.42s) ease-in-out infinite alternate;
+}
+
+/* ========================
+   CONTENIDO DE LA CARTA
+   ======================== */
+.letter-content {
+  position: relative;
+  z-index: 3;
+  padding: 68px 22px 96px;
+}
+
+@media (min-width: 400px) {
+  .letter-content {
+    padding: 76px 28px 100px;
+  }
+}
+
+.letter-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(217, 107, 82, 0.25);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.letter-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-main);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px auto 0;
+  width: 150px;
+}
+
+.divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 107, 82, 0.5), transparent);
+}
+
+.divider-icon {
+  width: 14px;
+  height: 14px;
+  fill: var(--accent);
+  opacity: 0.8;
+}
+
+/* Tarjeta suave de lectura para que en celular sea súper legible */
+.letter-body {
+  background: var(--card-glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 26px 20px;
+  box-shadow: 0 12px 34px rgba(164, 105, 74, 0.08);
+}
+
+@media (min-width: 400px) {
+  .letter-body {
+    padding: 30px 24px;
+  }
+}
+
+.letter-body p {
+  font-size: 1.01rem;
+  font-weight: 500;
+  line-height: 1.78;
+  color: var(--text-main);
+  margin-bottom: 20px;
+  text-wrap: pretty;
+}
+
+.letter-body p:last-child {
+  margin-bottom: 0;
+}
+
+.letter-body em {
+  font-style: italic;
+  color: #b8523b;
+}
+
+.pdta {
+  color: var(--text-soft);
+  font-size: 0.94rem;
+}
+
+.anniversary-line {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(217, 107, 82, 0.3);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  text-align: center;
+  color: #b84a39 !important;
+}
+
+/* Pie de carta con la frase final */
+.letter-footer {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.closing-quote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-soft);
+  padding: 0 10px;
+}
+
+.tap-note {
+  margin-top: 22px;
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  opacity: 0.75;
+}
+
+/* ========================
+   ANIMACIÓN DE APARICIÓN AL LEER
+   ======================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================
+   BOTÓN FLOTANTE DE MÚSICA
+   ======================== */
+.music-toggle {
+  position: fixed;
+  right: 16px;
+  top: max(14px, env(safe-area-inset-top));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 212, 163, 0.85);
+  background: rgba(255, 250, 242, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(120, 72, 48, 0.16);
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.4s ease;
+}
+
+.music-toggle.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-toggle:active {
+  transform: scale(0.95);
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+}
+
+.eq-bars span {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  height: 5px;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.eq-bars span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.eq-bars span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.music-toggle.is-paused .eq-bars span {
+  animation: none;
+  height: 4px;
+  opacity: 0.5;
+}
+
+/* Destellos al tocar la pantalla */
+.touch-burst {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 45;
+  background: radial-gradient(circle, #fffbe6 0%, #ffc857 60%, transparent 100%);
+  animation: burstOut 0.85s ease-out forwards;
+}
+
+/* ========================
+   KEYFRAMES
+   ======================== */
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes floatSparkle {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-130px) translateX(var(--drift, 18px)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes flapLeft {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.32);
+  }
+}
+
+@keyframes flapRight {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.32);
+  }
+}
+
+@keyframes flightPath {
+  0% {
+    transform: translate(0px, 0px) rotate(-6deg);
+  }
+  25% {
+    transform: translate(var(--dx1, 45px), var(--dy1, -55px)) rotate(8deg);
+  }
+  50% {
+    transform: translate(var(--dx2, -25px), var(--dy2, -110px)) rotate(-10deg);
+  }
+  75% {
+    transform: translate(var(--dx3, 55px), var(--dy3, -45px)) rotate(6deg);
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(-6deg);
+  }
+}
+
+@keyframes eqBounce {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 13px;
+  }
+}
+
+@keyframes burstOut {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.4);
+    opacity: 0;
+  }
+}

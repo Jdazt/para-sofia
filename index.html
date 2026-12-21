@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Para Sofía ✨</title>
+  <meta name="description" content="Un pequeño detalle hecho con todo mi amor para ti, Sofi." />
+  <meta property="og:title" content="Para Sofía ✨" />
+  <meta property="og:description" content="Toca para abrir tu carta 💛" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Quicksand:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked">
+  <!-- Audio de fondo -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/cancion.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Pantalla inicial para desbloquear audio en móviles y Chrome -->
+  <div id="intro-overlay" class="intro-overlay" aria-label="Portada de la carta">
+    <div class="intro-glow"></div>
+    <div class="intro-card">
+      <div class="intro-sun" aria-hidden="true">
+        <div class="intro-sun-rays"></div>
+        <div class="intro-sun-core"></div>
+      </div>
+
+      <p class="intro-kicker">Para alguien muy especial</p>
+      <h1 class="intro-title">Sofía</h1>
+      <p class="intro-subtitle">Tengo unas palabras guardadas para ti…</p>
+
+      <button id="open-btn" class="open-btn" type="button">
+        <span class="open-btn-icon">✨</span>
+        <span>Abrir mi carta</span>
+      </button>
+
+      <p class="intro-hint">🎵 Activa el sonido para una mejor experiencia</p>
+    </div>
+  </div>
+
+  <!-- Póster animado principal -->
+  <main id="poster-wrapper" class="poster-wrapper" aria-hidden="true">
+    <div class="poster-card">
+      <!-- Fondo atmosférico: Sol radiante y luz cálida -->
+      <div class="sky-backdrop" aria-hidden="true">
+        <div class="sun-container">
+          <div class="sun-halo"></div>
+          <div class="sun-rays"></div>
+          <div class="sun-core"></div>
+        </div>
+        <div class="warm-mist"></div>
+      </div>
+
+      <!-- Partículas de luz y mariposas animadas -->
+      <div id="sparkles-layer" class="sparkles-layer" aria-hidden="true"></div>
+      <div id="butterflies-layer" class="butterflies-layer" aria-hidden="true"></div>
+
+      <!-- Contenido de la carta -->
+      <article class="letter-content">
+        <header class="letter-header reveal">
+          <span class="badge">Feliz primer mes</span>
+          <h2 class="letter-title">Para ti, Sofi</h2>
+          <div class="divider">
+            <span></span>
+            <svg viewBox="0 0 24 24" class="divider-icon" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span></span>
+          </div>
+        </header>
+
+        <section class="letter-body">
+          <p class="reveal">
+            Sofía, es curioso, ¿no? Cómo éramos un par de desconocidos y, en tan poco tiempo, nos volvimos el uno para el otro. Nunca fui del amor a primera vista, pero contigo fue muy confuso: desde que te vi, en mi cabeza hizo un <em>click</em>. Despertaste en mí muchas cosas y, más que todo, un interés profundo; un interés que sigo sintiendo al día de hoy. A pesar de que no hablábamos y no decíamos las cosas, mira dónde llegamos. Amo ser tu novio, amo ser tu amigo y amo ser la persona que buscas cuando te sientes triste o mal.
+          </p>
+
+          <p class="reveal">
+            Te volviste demasiado importante para mí, mi niña. No existen palabras para describir lo tanto que te amo; «infinitamente», «mucho» o «demasiado» se quedan cortos frente a todo lo que siento, si jamás había experimentado cosas así por nadie.
+          </p>
+
+          <p class="reveal">
+            Y déjame decirte que todo lo que siento por ti es lo más lindo, y en mis deseos está cuidarte, amarte y quererte toda la vida. Porque eres mi princesa y no me voy a cansar de decírtelo, porque eres la más linda y más bella entre todas las cosas; podría quedarme viéndote todo el día y nunca cansarme.
+          </p>
+
+          <p class="reveal">
+            Eres una mujer espectacular como ninguna, y no voy a hablar solo por lo bella, porque aparte de que eso ya lo sabemos, ser linda es lo menos interesante de ti. Eres muy pura, inocente, dedicada, curiosa, artística, inteligente, sentimental… y eso es lo más bello que tienes: ser tú misma, mostrarte como la mujer que sos, y eso habla demasiado de quién eres.
+          </p>
+
+          <p class="reveal">
+            Entre tanto, simplemente deseo seguir siendo tu novio y, si Diosito y la vida lo permiten, estar junto a ti; porque quiero poder agarrarte de la mano, besarte y, con el tiempo, ser el hombre que te acompañe si me lo permites. Eres la mujer de mis sueños, Sofi, porque aunque no estemos cerca, siempre que duermo te sueño para hacer cada vez más real mi meta de tenerte cerca <span class="pdta">(pdta: ser tu boludito, o sea, je)</span>.
+          </p>
+
+          <p class="anniversary-line reveal">
+            Feliz primer mes, amorcito.<br />
+            Te amo con todo mi ser y alma.
+          </p>
+        </section>
+
+        <footer class="letter-footer reveal">
+          <blockquote class="closing-quote">
+            “Porque las acciones dicen más que las palabras, pero las palabras correctas hacen más que las acciones.”
+          </blockquote>
+          <p class="tap-note">Toca la pantalla para ver un poco de magia ✨</p>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <!-- Botón flotante de música -->
+  <button id="music-toggle" class="music-toggle hidden" type="button" aria-label="Pausar o reproducir música">
+    <span class="eq-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span id="music-label" class="music-label">Sonando</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

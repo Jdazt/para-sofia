@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Para Sofía ✨</title>
-  <meta name="description" content="Un pequeño detalle hecho con todo mi amor para ti, Sofi." />
-  <meta property="og:title" content="Para Sofía ✨" />
-  <meta property="og:description" content="Toca para abrir tu carta 💛" />
+  <title>Para Sofía 🌙✨</title>
+  <meta name="description" content="Un pequeño universo hecho con todo mi amor para ti, Sofi." />
+  <meta property="og:title" content="Para Sofía 🌙✨" />
+  <meta property="og:description" content="Toca para abrir tu carta bajo la luna 💫" />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,21 +23,29 @@
     <source src="assets/cancion.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- Pantalla inicial para desbloquear audio en móviles y Chrome -->
+  <!-- Pantalla inicial lunar para desbloquear audio -->
   <div id="intro-overlay" class="intro-overlay" aria-label="Portada de la carta">
+    <div id="intro-stars" class="intro-stars" aria-hidden="true"></div>
     <div class="intro-glow"></div>
+
     <div class="intro-card">
-      <div class="intro-sun" aria-hidden="true">
-        <div class="intro-sun-rays"></div>
-        <div class="intro-sun-core"></div>
+      <div class="intro-moon" aria-hidden="true">
+        <div class="intro-orbit-ring">
+          <span class="orbit-dot"></span>
+        </div>
+        <div class="intro-moon-core">
+          <span class="crater c1"></span>
+          <span class="crater c2"></span>
+          <span class="crater c3"></span>
+        </div>
       </div>
 
-      <p class="intro-kicker">Para alguien muy especial</p>
+      <p class="intro-kicker">Bajo la misma luna</p>
       <h1 class="intro-title">Sofía</h1>
       <p class="intro-subtitle">Tengo unas palabras guardadas para ti…</p>
 
       <button id="open-btn" class="open-btn" type="button">
-        <span class="open-btn-icon">✨</span>
+        <span>🌙</span>
         <span>Abrir mi carta</span>
       </button>
 
@@ -45,22 +53,55 @@
     </div>
   </div>
 
-  <!-- Póster animado principal -->
+  <!-- Póster espacial y lunar principal -->
   <main id="poster-wrapper" class="poster-wrapper" aria-hidden="true">
     <div class="poster-card">
-      <!-- Fondo atmosférico: Sol radiante y luz cálida -->
-      <div class="sky-backdrop" aria-hidden="true">
-        <div class="sun-container">
-          <div class="sun-halo"></div>
-          <div class="sun-rays"></div>
-          <div class="sun-core"></div>
+      <!-- Fondo cósmico: nebulosas, luna con órbitas y anillos giratorios -->
+      <div class="cosmos-backdrop" aria-hidden="true">
+        <div class="nebula nebula-top"></div>
+        <div class="nebula nebula-mid"></div>
+        <div class="nebula nebula-bottom"></div>
+
+        <!-- Luna principal con cráteres, halo y órbitas giratorias -->
+        <div class="moon-system">
+          <div class="moon-halo"></div>
+
+          <div class="celestial-ring ring-outer">
+            <span class="ring-star s1">✦</span>
+            <span class="ring-planet"></span>
+          </div>
+
+          <div class="celestial-ring ring-inner">
+            <span class="ring-star s2">✧</span>
+          </div>
+
+          <div class="moon-disc">
+            <span class="moon-crater mc1"></span>
+            <span class="moon-crater mc2"></span>
+            <span class="moon-crater mc3"></span>
+            <span class="moon-crater mc4"></span>
+          </div>
         </div>
-        <div class="warm-mist"></div>
+
+        <!-- Elementos celestiales girando a lo largo del recorrido -->
+        <div class="orbiting-emblem emblem-mid">
+          <div class="emblem-ring"></div>
+          <div class="emblem-ring-2"></div>
+          <span class="emblem-star">✦</span>
+        </div>
+
+        <div class="orbiting-emblem emblem-low">
+          <div class="emblem-ring"></div>
+          <div class="mini-planet">
+            <span class="mini-planet-ring"></span>
+          </div>
+        </div>
       </div>
 
-      <!-- Partículas de luz y mariposas animadas -->
-      <div id="sparkles-layer" class="sparkles-layer" aria-hidden="true"></div>
-      <div id="butterflies-layer" class="butterflies-layer" aria-hidden="true"></div>
+      <!-- Capas animadas: estrellas, cometas y polvo estelar -->
+      <div id="stars-layer" class="stars-layer" aria-hidden="true"></div>
+      <div id="comets-layer" class="comets-layer" aria-hidden="true"></div>
+      <div id="stardust-layer" class="stardust-layer" aria-hidden="true"></div>
 
       <!-- Contenido de la carta -->
       <article class="letter-content">
@@ -69,9 +110,7 @@
           <h2 class="letter-title">Para ti, Sofi</h2>
           <div class="divider">
             <span></span>
-            <svg viewBox="0 0 24 24" class="divider-icon" aria-hidden="true">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-            </svg>
+            <span class="divider-star" aria-hidden="true">✦</span>
             <span></span>
           </div>
         </header>
@@ -107,7 +146,7 @@
           <blockquote class="closing-quote">
             “Porque las acciones dicen más que las palabras, pero las palabras correctas hacen más que las acciones.”
           </blockquote>
-          <p class="tap-note">Toca la pantalla para ver un poco de magia ✨</p>
+          <p class="tap-note">Toca la pantalla para encender estrellas ✨</p>
         </footer>
       </article>
     </div>
